@@ -1,6 +1,11 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { classifyPrompt, rewritePrompt, generateImage, promptingGuide } from "./gemini.js";
+import {
+  classifyPrompt,
+  rewritePrompt,
+  generateImage,
+  promptingGuideShort,
+} from "./gemini.js";
 import type { ToolTaskHandler } from "@modelcontextprotocol/sdk/experimental/tasks/interfaces.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import fs from "node:fs";
@@ -184,7 +189,7 @@ export function registerImageGenTool(server: McpServer) {
     {
       description: `Generate an image based on a prompt.
 
-${promptingGuide}`,
+${promptingGuideShort}`,
       inputSchema,
     },
     handler,
