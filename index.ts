@@ -3,7 +3,9 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { taskStore, taskMessageQueue } from "./src/lib/tasks.js";
 import { registerImageGenTool } from "./src/lib/image-gen-tool.js";
 
-// Initialize MCP Server with Tasks capability
+const ENABLE_TASKS = process.env.ENABLE_TASKS === "true";
+
+// Initialize MCP Server
 const server = new McpServer(
   {
     name: "google-image-generation",
@@ -12,26 +14,29 @@ const server = new McpServer(
   {
     capabilities: {
       tools: {},
-      tasks: {
-        requests: {
-          tools: { call: {} },
-        },
-      },
+      ...(ENABLE_TASKS
+        ? {
+            tasks: {
+              requests: {
+                tools: { call: {} },
+              },
+            },
+          }
+        : {}),
     },
-    taskStore,
-    taskMessageQueue,
+    ...(ENABLE_TASKS ? { taskStore, taskMessageQueue } : {}),
   },
 );
 
-// Register Image Generation Tool (using Tasks API)
-registerImageGenTool(server);
+// Register Image Generation Tool
+registerImageGenTool(server, ENABLE_TASKS);
 
 // Start the server using stdio transport
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
   console.error(
-    "Google Image Generation MCP Server running on stdio (Tasks Enabled)",
+    `Google Image Generation MCP Server running on stdio (Tasks ${ENABLE_TASKS ? "Enabled" : "Disabled"})`,
   );
 }
 

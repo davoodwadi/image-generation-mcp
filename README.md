@@ -38,6 +38,11 @@ A Model Context Protocol (MCP) server that provides image generation capabilitie
 
 You need to set the `GOOGLE_API_KEY` environment variable.
 
+Additionally, you can enable the experimental **Tasks API** by setting `ENABLE_TASKS=true`. By default, the server uses the standard MCP Tools API.
+
+- `GOOGLE_API_KEY`: Your Google Gemini API key.
+- `ENABLE_TASKS`: (Optional) Set to `true` to enable the experimental Tasks API for asynchronous image generation.
+
 ### Using with Claude Desktop
 
 Add the following configuration to your `claude_desktop_config.json` file (typically located at `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS or `%APPDATA%\Claude\claude_desktop_config.json` on Windows):
@@ -60,7 +65,9 @@ Make sure to replace `/absolute/path/to/google-image-generation-mcp` with the ac
 
 ## Usage
 
-This server exposes an MCP Tool named `generate_image` (via the Tasks API) that can be used by MCP clients (like Claude).
+This server exposes an MCP Tool named `generate_image` that can be used by MCP clients (like Claude).
+
+By default, this tool uses the standard MCP Tools API (synchronous). If you enable the Tasks API (`ENABLE_TASKS=true`), an additional experimental version of `generate_image` will be available that supports asynchronous execution and status polling.
 
 When you ask the model to generate an image, the server will:
 1.  **Evaluate** your prompt to ensure it's detailed enough.
